@@ -16,4 +16,30 @@ Dans la suite de ce document, nous ferons référence aux machines par leur nom:
 * teamX-haproxy: instance haproxy de l'équipe
 * teamX-tomcatN x2: instances tomcat de l'équipe
 
+# Exercice 1: Connectez vous
+
+Récupérez la clef ssh <https://github.com/WeScale/handson-salt/raw/master/infrastructure/salt-handson.gpg>, décriptez là ensuite avec gpg et la pass phrase indiquée.
+
+```shell
+$ gpg -d salt-handson.gpg
+```
+
+Vous pouvez maintenant vous connecter en ssh:
+
+```shell
+$ ssh -i salt-handson wescale@teamX-master.gcp.wescale.fr
+```
+
+> Attention pensez à remplacer le X par le numéro de l'équipe qui vous a été assignée.
+
+Pour faciliter l'accès en ssh aux autres machines de l'équipe vous pouvez configurer le forwarding d'agent ssh.
+Ajoutez dans votre fichier `~/.ssh/config``
+
+```
+Host teamX-master.gcp.wescale.fr
+   ForwardAgent yes
+```
+Le team master est votre machine de rebond sur l'infrastructure.
+
+#
 
