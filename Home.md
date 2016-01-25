@@ -33,13 +33,29 @@ $ ssh -i salt-handson wescale@teamX-master.gcp.wescale.fr
 > Attention pensez à remplacer le X par le numéro de l'équipe qui vous a été assignée.
 
 Pour faciliter l'accès en ssh aux autres machines de l'équipe vous pouvez configurer le forwarding d'agent ssh.
-Ajoutez dans votre fichier `~/.ssh/config``
+Ajoutez dans votre fichier `~/.ssh/config`
 
 ```
 Host teamX-master.gcp.wescale.fr
    ForwardAgent yes
+   User wescale
 ```
+
+Ajoutez ensuite la clef à votre agent ssh:
+
+```shell
+$ ssh-add salt-handson
+```
+
+Vous pouvez maintenant vous connecter en ssh:
+
+```shell
+$ ssh teamX-master.gcp.wescale.fr
+```
+
 Le team master est votre machine de rebond sur l'infrastructure.
 
-#
+# Exercice 2: Faire connaissance avec Salt
+
+
 
