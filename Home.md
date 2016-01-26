@@ -87,6 +87,35 @@ $ sudo salt-key
 
 # Exercice 3: Les grains
 
+Chaque minion possède des grains qui lui sont propres. Ils peuvent être utilisés comme source pour cibler les minions ou dans les states que nous verrons dans un autre exercice. 
+Il s'agit de ressources statiques spécifiquement liés au minion présentées sous la forme d'un dictionnaire yaml. 
+
+Regardez les grains de vos minions:
+
+```shell
+$ sudo salt 'teamX-*' grains.items
+```
+
+Tentez maintenant de récupérer l'OS de vos minion:
 
 
- 
+```shell
+$ sudo salt 'teamX-*' grains.item ...
+```
+
+Tentez maintenant de travaillant sur les minions ayant le rôle clickcount.
+
+```shell
+$ sudo salt  -G 'role:clickcount' test.ping
+```
+
+Nous pouvons injecter des grains personnalisé sur les minions pour les personnaliser. 
+Regardez les grains personnalisé de vos minion.
+
+```shell
+$ sudo salt 'team*' cmd.run 'cat /etc/salt/grains'
+```
+
+## Exercice 4: Les pillars
+
+
