@@ -57,5 +57,27 @@ Le team master est votre machine de rebond sur l'infrastructure.
 
 # Exercice 2: Faire connaissance avec Salt
 
+Salt propose entre autre chose une architecture master - minion. Les minions sont ciblés par défaut avec leur id en glob pattern. 
+Vérifiez la disponibilité de vos minion:
+
+```shell
+$ sudo salt '*' test.ping
+```
+
+Chacune des instances de votre infrastructure doit répondre au ping. Ping est une fonction du module test.
+Pour découvrir les possibilités des modules et fonctions salt vous pouvez toujours interroger la documentation https://docs.saltstack.com/en/latest/.
+Le module sys est votre ami:
+
+```shell
+$ sudo salt '*redis' sys.doc
+````
+
+Ce module vous aidera à trouver la fonction dont vous avez besoin et sa documentation https://docs.saltstack.com/en/latest/ref/modules/all/salt.modules.sysmod.html.
+
+Essayez maintenant de pinger les minions séparément en jouant avec le glob pattern.
+
+# Exercice 3: Les grains
 
 
+
+ 
