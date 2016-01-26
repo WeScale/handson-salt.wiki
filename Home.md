@@ -9,7 +9,7 @@ Pour ce Hands on, nous allons gérer une infrastructure avec SaltStack. Notre bu
 * Tomcat x2 - pour héberger l'application click count
 * Redis - pour la base de données
 
-![[https://github.com/wescale/handson-salt.wiki/blob/master/salt-infra.png|alt=infrastructur]]
+[[salt-infra.png|alt=infrastructure]]
 
 Dans la suite de ce document, nous ferons référence aux machines par leur nom:
 
