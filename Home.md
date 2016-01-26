@@ -76,6 +76,13 @@ Ce module vous aidera à trouver la fonction dont vous avez besoin et sa documen
 
 Essayez maintenant de pinger les minions séparément en jouant avec le glob pattern.
 
+Salt communique avec les minions via 0MQ en chiffrant les données, les minions doivent-être autorisés par le master pour pouvoir prendre part au cluster. 
+Vérifiez les minions autorisés en lançant la commande salt-key.
+
+```shell
+$ sudo salt-key
+```
+
 # Exercice 3: Les grains
 
 
