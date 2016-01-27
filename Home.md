@@ -165,5 +165,29 @@ $ sudo salt 'team*' pillars.items pillar='{"foo": "bar"}'
 
 ## Exercice 5: Les states
 
+Pour provisionner les systèmes, salt repose sur des fichiers de states. Ces states sont applicables sur des minions ciblés. Les states sont des wrappers construits autour des modules, ils garantissent l'application d'un état au système. 
 
+Récupérez les sources de l'exercice: 
+
+```shell
+$ sudo salt-call --local git.checkout /srv/salt origin/exercice/5 force=True
+```
+
+Pour cet exemple nous souhaitons pouvoir installer des paquets qui doivent-être disponibles sur l'ensemble de nos instances. Nous allons créer un sls commons qui se chargera de l'installation. 
+
+Editez le fichier `/srv/salt/states/commons/init.sls` pour ajouter l'installation des paquets git et wget.
+
+```yaml
+install-commons:
+    pkg.installed:
+        - pkgs:
+            - git
+            - wget
+```
+
+Appliquez ensuite ce state à vos minions:
+
+```shell
+$ sudo salt 'team*' state.sls commons
+```
 
