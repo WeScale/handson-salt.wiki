@@ -118,4 +118,42 @@ $ sudo salt 'team*' cmd.run 'cat /etc/salt/grains'
 
 ## Exercice 4: Les pillars
 
+Les pillars sont des données dynamiques stockées sur le master et distribuées aux minions lors des exécutions. Ils sont distribués aux seuls minions ciblés. On les utilisent pour stocker:
+
+* des données sensibles comme les mots de passes à configurer
+* les variables de configurations à utiliser pour le provisionning
+* Certaines variables de configuration des minions eux même
+
+Récupérer la branche exercice/4:
+
+```shell
+$ sudo salt-call --local git.checkout /srv/salt exercice/4 force=True
+```
+
+> Nous avons utilisé la commande `salt-call` pour executer une commande salt en local de notre minion.
+
+Interrogez les pillars de vos minions:
+
+```shell
+$ sudo salt 'team*' pillars.items
+```
+
+Pour ajouter des pillars dans le master vous devez compléter le fichier `top.sls` qui définit le chargement des pillars. 
+Editez le fichier `/srv/salt/pillar/top.sls` pour y ajouter:
+
+```yaml
+base:
+  '*':
+     - commons
+```
+
+Tous les minions de l'environnement `base` vont maintenant récupérer le contenu du pillar `commons`. Ajoutez maintenant des données `yaml` dans le pillar `commons` (/srv/salt/pillar/commons/init.sls). 
+
+Vérifiez que ces données sont bien disponibles sur les minions: 
+
+```shell
+$ sudo salt 'team*' pillars.items
+```
+
+
 
