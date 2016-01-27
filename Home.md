@@ -127,7 +127,7 @@ Les pillars sont des données dynamiques stockées sur le master et distribuées
 Récupérer la branche exercice/4:
 
 ```shell
-$ sudo salt-call --local git.checkout /srv/salt exercice/4 force=True
+$ sudo salt-call --local git.checkout /srv/salt origin/exercice/4 force=True
 ```
 
 > Nous avons utilisé la commande `salt-call` pour executer une commande salt en local de notre minion.
@@ -147,13 +147,23 @@ base:
      - commons
 ```
 
-Tous les minions de l'environnement `base` vont maintenant récupérer le contenu du pillar `commons`. Ajoutez maintenant des données `yaml` dans le pillar `commons` (/srv/salt/pillar/commons/init.sls). 
+Tous les minions de l'environnement `base` vont maintenant récupérer le contenu du pillar `commons`. Ajoutez des données `yaml` dans le pillar `commons` (/srv/salt/pillar/commons/init.sls). 
 
 Vérifiez que ces données sont bien disponibles sur les minions: 
 
 ```shell
 $ sudo salt 'team*' pillars.items
 ```
+
+Nous pouvons aussi fournir des pillars à l'exécution de salt: 
+
+```shell
+$ sudo salt 'team*' pillars.items pillar='{"foo": "bar"}'
+```
+
+(Tutoriel des pillars)[https://docs.saltstack.com/en/latest/topics/tutorials/pillar.html]
+
+## Exercice 5: Mon premier state
 
 
 
