@@ -161,7 +161,7 @@ Nous pouvons aussi fournir des pillars à l'exécution de salt:
 $ sudo salt 'team*' pillars.items pillar='{"foo": "bar"}'
 ```
 
-(Tutoriel des pillars)[https://docs.saltstack.com/en/latest/topics/tutorials/pillar.html]
+<https://docs.saltstack.com/en/latest/topics/tutorials/pillar.html>
 
 ## Exercice 5: Les states
 
@@ -175,14 +175,11 @@ $ sudo salt-call --local git.checkout /srv/salt origin/exercice/5 force=True
 
 Pour cet exemple nous souhaitons pouvoir installer des paquets qui doivent-être disponibles sur l'ensemble de nos instances. Nous allons créer un sls commons qui se chargera de l'installation. 
 
-Editez le fichier `/srv/salt/states/commons/init.sls` pour ajouter l'installation des paquets git et wget.
+Editez le fichier `/srv/salt/states/commons/init.sls` pour ajouter l'installation du paquet wget.
 
 ```yaml
-install-commons:
-    pkg.installed:
-        - pkgs:
-            - git
-            - wget
+wget:
+    pkg.installed
 ```
 
 Appliquez ensuite ce state à vos minions:
