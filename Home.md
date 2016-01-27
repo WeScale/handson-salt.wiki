@@ -163,7 +163,7 @@ $ sudo salt 'team*' pillars.items pillar='{"foo": "bar"}'
 
 (Tutoriel des pillars)[https://docs.saltstack.com/en/latest/topics/tutorials/pillar.html]
 
-## Exercice 5: Mon premier state
+## Exercice 5: Les states
 
 
 
