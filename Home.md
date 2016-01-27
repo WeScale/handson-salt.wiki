@@ -188,3 +188,26 @@ Appliquez ensuite ce state à vos minions:
 $ sudo salt 'team*' state.sls commons
 ```
 
+Nous souhaitons pouvoir installer plusieurs paquets de base sur l'ensemble de nos instances et rendre ces installations facilement configurable. Nous allons donc utiliser le pillar commons pour décrire la liste des package à installer. 
+
+Editez le fichier `/srv/salt/pillar/commons/init.sls`:
+
+```yaml
+default_packages:
+    - git
+    - wget
+```
+
+Avec ce pillar nous définissons une liste de paquets à installer par défaut. Il faut modifier le fichier de states pour prendre en compte cette modification en utilisant le templating jinja.
+
+Editez le fichier `/srv/salt/states/commons/init.sls`:
+
+```yaml
+default_packages:
+    pkg.installed:
+        - pkgs: {{ pillar.get('default_packages', []) }}
+```
+
+Appliquez ce state sur vos minion pour installer git et wget. 
+
+> Pour vérifier la syntaxe de votre state, vous pouvez ajouter le paramètre `test=True` à votre state.sls.
