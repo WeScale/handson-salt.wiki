@@ -266,5 +266,24 @@ Dans le pillar redis pensez aussi à ajouter le bind sur '0.0.0.0' par exemple.
 * <https://docs.saltstack.com/en/latest/ref/states/requisites.html>
 * <https://docs.saltstack.com/en/latest/topics/tutorials/states_pt2.html>
 
-## Exercice 7: 
+## Exercice 7: Java, Tomcat, clickcount
+
+Dans cet exercice nous allons réaliser les states permettant de configurer les instances tomcat de notre infrastructure. 
+Pour faciliter la démarche, nous la découperons en 3 étapes:
+
+* Java - installation et configuration du jdk
+* Tomcat - installation et configuration de Tomcat 8
+* Clickcount - installation de l'application clickcount
+
+Récupérez les sources de l'exercice: 
+
+```shell
+$ sudo salt-call --local git.checkout /srv/salt origin/exercice/7 force=True
+```
+
+### Java
+
+
+
+ 
 
