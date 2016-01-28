@@ -216,7 +216,43 @@ Appliquez ce state sur vos minion pour installer git et wget.
 <https://docs.saltstack.com/en/latest/ref/states/all/salt.states.pkg.html>
 <https://docs.saltstack.com/en/latest/topics/tutorials/states_pt3.html>
 
-## Exercice 6: Le highstate
+## Exercice 6: Le highstate et redis
 
 Salt permet d'exécuter des states séparément, mais il est bien sûr possible d'organiser l'ensemble pour appliquer plusieurs fichiers de states à un même minion. Tout comme pour les pillars, il faut alors fournir un fichier `top.sls` qui indiquer le ou les fichiers à appliquer.
+
+Pour installer redis nous allons utiliser le grain roles et inclure les commons. 
+
+Récupérez les sources de l'exercice: 
+
+```shell
+$ sudo salt-call --local git.checkout /srv/salt origin/exercice/6 force=True
+```
+
+Editez le fichier `/srv/salt/states/top.sls`:
+
+```yaml
+{%- set roles = grains['roles'] -%}
+
+base:
+  '*':
+     - commons
+{% if 'redis' in roles  %}
+     - redis
+{% endif %}
+```
+
+Appliquez le highstate sur vos minions pour installer les commons:
+
+```shell
+$ sudo salt 'team*' state.highstate 
+```
+
+Appliquez la même modification au `top.sls` des pillars pour inclure les pillar redis.
+Il faut maintenant corriger les fichiers de states redis:
+* init.sls - Décommentez les parties entre `{# ... #}` et ajouter la directive `watch` sur le démarrage du service 
+* map.sls - Ajoutez un bind par défaut sur localhost
+* redis.conf - Remplacez les XX par du templating jinja
+
+Dans le pillar redis pensez aussi à ajouter le bind sur '0.0.0.0' par exemple.
+
 
