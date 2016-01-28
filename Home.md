@@ -211,3 +211,12 @@ default_packages:
 Appliquez ce state sur vos minion pour installer git et wget. 
 
 > Pour vérifier la syntaxe de votre state, vous pouvez ajouter le paramètre `test=True` à votre state.sls.
+
+<https://docs.saltstack.com/en/latest/topics/tutorials/starting_states.html>
+<https://docs.saltstack.com/en/latest/ref/states/all/salt.states.pkg.html>
+<https://docs.saltstack.com/en/latest/topics/tutorials/states_pt3.html>
+
+## Exercice 6: Le highstate
+
+Salt permet d'exécuter des states séparément, mais il est bien sûr possible d'organiser l'ensemble pour appliquer plusieurs fichiers de states à un même minion. Tout comme pour les pillars, il faut alors fournir un fichier `top.sls` qui indiquer le ou les fichiers à appliquer.
+
