@@ -67,14 +67,14 @@ $ sudo salt '*' test.ping
 ```
 
 Chacune des instances de votre infrastructure doit répondre au ping. Ping est une fonction du module test.
-Pour découvrir les possibilités des modules et fonctions salt vous pouvez toujours interroger la documentation https://docs.saltstack.com/en/latest/.
+Pour découvrir les possibilités des modules et fonctions salt vous pouvez toujours interroger la documentation <https://docs.saltstack.com/en/latest/>.
 Le module sys est votre ami:
 
 ```shell
 $ sudo salt '*redis' sys.doc
 ````
 
-Ce module vous aidera à trouver la fonction dont vous avez besoin et sa documentation https://docs.saltstack.com/en/latest/ref/modules/all/salt.modules.sysmod.html.
+Ce module vous aidera à trouver la fonction dont vous avez besoin et sa documentation <https://docs.saltstack.com/en/latest/ref/modules/all/salt.modules.sysmod.html>.
 
 Essayez maintenant de pinger les minions séparément en jouant avec le glob pattern.
 
@@ -161,7 +161,9 @@ Nous pouvons aussi fournir des pillars à l'exécution de salt:
 $ sudo salt 'team*' pillars.items pillar='{"foo": "bar"}'
 ```
 
-<https://docs.saltstack.com/en/latest/topics/tutorials/pillar.html>
+### Documentation
+
+* <https://docs.saltstack.com/en/latest/topics/tutorials/pillar.html>
 
 ## Exercice 5: Les states
 
@@ -212,9 +214,11 @@ Appliquez ce state sur vos minion pour installer git et wget.
 
 > Pour vérifier la syntaxe de votre state, vous pouvez ajouter le paramètre `test=True` à votre state.sls.
 
-<https://docs.saltstack.com/en/latest/topics/tutorials/starting_states.html>
-<https://docs.saltstack.com/en/latest/ref/states/all/salt.states.pkg.html>
-<https://docs.saltstack.com/en/latest/topics/tutorials/states_pt3.html>
+### Documentation
+
+* <https://docs.saltstack.com/en/latest/topics/tutorials/starting_states.html>
+* <https://docs.saltstack.com/en/latest/ref/states/all/salt.states.pkg.html>
+* <https://docs.saltstack.com/en/latest/topics/tutorials/states_pt3.html>
 
 ## Exercice 6: Le highstate et redis
 
@@ -255,4 +259,12 @@ Il faut maintenant corriger les fichiers de states redis:
 
 Dans le pillar redis pensez aussi à ajouter le bind sur '0.0.0.0' par exemple.
 
+> Les states sont exécutés en parallèle, pour les ordonner, on peut utiliser les `requisites` qui permettent d'indiquer qu'un states doit-être dépend d'un autre (`require`, `watch`, `prereq`, `onchanges`, `use`, `onfail`).
+
+### Documentation
+
+* <https://docs.saltstack.com/en/latest/ref/states/requisites.html>
+* <https://docs.saltstack.com/en/latest/topics/tutorials/states_pt2.html>
+
+## Exercice 7: 
 
