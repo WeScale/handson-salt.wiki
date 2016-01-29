@@ -283,7 +283,71 @@ $ sudo salt-call --local git.checkout /srv/salt origin/exercice/7 force=True
 
 ### Java
 
+Complétez le state java en suivant les commentaires fournis dans le fichier de state.
 
+Pour appliquer le state vous pouvez lancer:
 
- 
+```shell
+$ sudo salt '*tomcat*' state.sls java 
+```
+
+> N'oubliez pas la syntaxe de test et reportez vous à la documentation.
+
+#### Documentation
+
+* https://docs.saltstack.com/en/latest/ref/states/all/salt.states.file.html#salt.states.file.directory
+* https://docs.saltstack.com/en/latest/ref/states/all/salt.states.cmd.html#salt.states.cmd.run
+* https://docs.saltstack.com/en/latest/ref/states/all/salt.states.file.html#salt.states.file.managed
+
+### Tomcat
+
+Editez le state tomcat et complétez le en suivant les commentaires.
+
+* map.jinja - paramètres par défaut de Tomcat
+* init.sls - State d'installation de Tomcat 
+* server.xml - Définissez les ports et timeout à la place de 'XX'
+* tomcat.service - Ajoutez les catalinat_opts depuis les settings
+
+Pour appliquer le state vous pouvez lancer:
+
+```shell
+$ sudo salt '*tomcat*' state.sls tomcat 
+```
+
+Pensez à définir le pillar pour tomcat `/srv/salt/pillar/tomcat/init.sls`:
+
+```yaml
+tomcat:
+  shutdown_port: 8005
+  http_port: 8080
+  http_timeout: 2000
+  version: '8.0.23'
+```
+
+#### Documentation
+
+* https://docs.saltstack.com/en/latest/ref/states/all/salt.states.user.html
+* https://docs.saltstack.com/en/latest/ref/states/all/salt.states.file.html#salt.states.file.directory
+* https://docs.saltstack.com/en/latest/ref/states/all/salt.states.file.html#salt.states.file.managed
+
+### Clickcount
+
+L'application clickcount compte des cliques et les persiste dans Redis. Elle se configure via des properties system java et s'installe sous la forme d'un war. Vos instances tomcat ont le role `clickcount` ce state doit donc faire parti du highstate pour les tomcat.
+
+Editez le state clickcount et complétez le en suivant les commentaires.
+
+* setenv.sh - ajout de propertie system à la JVM
+* init.sls - installation et configuration
+* map.jinja - paramètres par défaut
+* pillar clickcount - définition des variables de configuration
+
+Pour appliquer le state vous pouvez lancer:
+
+```shell
+$ sudo salt '*tomcat*' state.sls clickcount 
+```
+
+Pensez aussi à ajouter le role `clickcount` dans les top files (pillars et states).
+
+Pour finir appliquez le highstate sur les minion tomcat.
 
