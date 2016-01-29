@@ -351,3 +351,12 @@ Pensez aussi à ajouter le role `clickcount` dans les top files (pillars et stat
 
 Pour finir appliquez le highstate sur les minion tomcat.
 
+## Exercice 8: HAProxy
+
+
+## Exercice 9: Salt mine
+
+
+## Exercice 10: Reactor 
+
+
