@@ -351,7 +351,43 @@ Pensez aussi à ajouter le role `clickcount` dans les top files (pillars et stat
 
 Pour finir appliquez le highstate sur les minion tomcat.
 
+> Pour confirmer le bon fonctionnement de l'application vous pouvez utiliser curl ou wget
+> `curl http://teamX-tomcatY:8080/` doit vous afficher la page clickount.
+> utilisez un tunnel ssh pour afficher la page dans votre navigateur '-L8080:teamX-tomcatY:8080' 
+
 ## Exercice 8: HAProxy
+
+Dans cet exercice nous allons réaliser les states permettant de configurer l'instance haproxy de notre infrastructure. 
+
+
+Récupérez les sources de l'exercice: 
+
+```shell
+$ sudo salt-call --local git.checkout /srv/salt origin/exercice/8 force=True
+```
+
+Pour éviter d'ajouter un nouveau `if` dans les top.sls (pillar et state), nous allons commencer par utiliser une boucle jinja sur les rôles. Chaque rôle se verra donc appliquer le state et pillar éponymes. 
+
+Editez les fichiers top.sls et complétez les en suivant les directives en commentaire.
+Pour tester vous pouvez consulter les pillars `pillar.items` de vos minions et utiliser la fonction `state.show_highstate`.
+
+Editez le state haproxy et complétez le en suivant les commentaires.
+
+* init.sls
+* haproxy.cfg - Template du fichier de configuration
+* pillar - Définissez la liste de backends à déclarer dans haproxy
+
+Pour tester vous pouvez lancer:
+
+```shell
+$ sudo salt '*haproxy' state.sls haproxy 
+```
+
+Lorsque le résultat est satisfaisant appliquez le highstate. 
+
+> Pour vérifier le bon fonctionnement du loadbalancer, vous pouvez utiliser curl ou wget. 
+> `curl http://teamX-haproxy/` doit vous afficher la page clickount et non une `503 HTTP`
+> utilisez un tunnel ssh pour afficher la page dans votre navigateur '-L8080:teamX-haproxy:8080' 
 
 
 ## Exercice 9: Salt mine
