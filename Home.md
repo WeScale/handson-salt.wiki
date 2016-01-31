@@ -435,4 +435,45 @@ Appliquez le highstate pour valider la configuration.
 
 ## Exercice 10: Reactor 
 
+Salt utilise des évènements pour assurer l'exécution des jobs et autres commandes. Le reactor permet de définir des fichiers sls à invoquer depuis le master en réponse à un évènement. Dans notre cas, nous souhaitons que lors de l'arrivée d'un nouveau minion portant le rôle 'clickcount', il se voit appliqué son highstate et que le pool haproxy soit rafraichit. 
+
+Pour faciliter le traitement nous avons définis un évènement spécifique levé par le minion à la fin de son script de bootstrap. 
+
+```shell
+salt-call event.send 'minion/bootstrap/done' data="{\"id\": \"${HOSTNAME}\"}" with_grains="roles"
+```
+
+Nous levons donc un évènement 'minion/bootstrap/done' avec son id et le grain contenant les roles du dit minion.
+
+Créez un fichier de configuration du master pour définir le reactor dans `/etc/salt/master.d/reactor.conf`:
+
+```yaml
+
+reactor:                            # Master config section "reactor"
+  - 'minion/bootstrap/done':        # Match tag "minion/bootstrap/done"
+    - salt://reactor/register_minion.sls        # Things to do when a minion starts
+```
+
+Regardez le contenu du fichier `/srv/salt/states/reactor/register_minion.sls`:
+
+```yaml
+{% if '-tomcat' in data['id'] and 'clickcount' in data['grains']['roles'] %}
+tomcat_highstate_run:
+  local.state.highstate:
+    - tgt: data[id]
+
+haproxy_highstate:
+  local.state.highstate:
+    - tgt: 'roles:haproxy'
+    - expr_form: grain
+{% endif %}
+```
+
+Ce fichier applique le highstate au minion dont l'id est fourni dans les data et ajoute l'application d'un highstate sur le minion haproxy pour ajouter via la mine le nouveau tomcat.
+
+### Documentation
+
+* https://docs.saltstack.com/en/latest/topics/reactor/index.html
+* https://docs.saltstack.com/en/latest/topics/event/index.html#firing-events
+* https://docs.saltstack.com/en/latest/ref/modules/all/salt.modules.event.html#salt.modules.event.send
 
