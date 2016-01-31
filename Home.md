@@ -103,14 +103,14 @@ Tentez maintenant de récupérer l'OS de vos minion:
 $ sudo salt 'teamX-*' grains.item ...
 ```
 
-Tentez maintenant de travaillant sur les minions ayant le rôle clickcount.
+Tentez maintenant de travailler sur les minions ayant le rôle clickcount.
 
 ```shell
 $ sudo salt  -G 'role:clickcount' test.ping
 ```
 
 Nous pouvons injecter des grains personnalisé sur les minions pour les personnaliser. 
-Regardez les grains personnalisé de vos minion.
+Regardez les grains personnalisés de vos minions.
 
 ```shell
 $ sudo salt 'team*' cmd.run 'cat /etc/salt/grains'
@@ -118,10 +118,10 @@ $ sudo salt 'team*' cmd.run 'cat /etc/salt/grains'
 
 ## Exercice 4: Les pillars
 
-Les pillars sont des données dynamiques stockées sur le master et distribuées aux minions lors des exécutions. Ils sont distribués aux seuls minions ciblés. On les utilisent pour stocker:
+Les pillars sont des données dynamiques stockées sur le master et distribuées aux minions lors des exécutions. Ils sont distribués aux seuls minions ciblés. On les utilise pour stocker:
 
-* des données sensibles comme les mots de passes à configurer
-* les variables de configurations à utiliser pour le provisionning
+* Des données sensibles comme les mots de passes à configurer
+* Les variables de configurations à utiliser pour le provisionning
 * Certaines variables de configuration des minions eux même
 
 Récupérer la branche exercice/4:
