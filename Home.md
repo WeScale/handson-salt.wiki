@@ -428,6 +428,11 @@ Intégrez la mine dans le template de configuration haproxy.cfg en suivant les c
 
 Appliquez le highstate pour valider la configuration. 
 
+### Documentation
+
+* <https://docs.saltstack.com/en/latest/topics/mine/>
+* <https://docs.saltstack.com/en/latest/ref/modules/all/salt.modules.mine.html>
+
 ## Exercice 10: Reactor 
 
 
