@@ -392,6 +392,41 @@ Lorsque le résultat est satisfaisant appliquez le highstate.
 
 ## Exercice 9: Salt mine
 
+Pour lister les tomcats dans haproxy nous avons utilisé des configurations en dure. Le service est rendu mais ce n'est pas parfaitement adapté à une infrastructure automatisée et scalable.
+La mine Salt permet de récupérer des informations provenant d'autres minions lors de l'application des states. 
+
+Nous allons donc utiliser la mine pour récupérer la liste des IP de tomcat à déclarer dans haproxy et l'adresse du serveur redis pour les tomcats. 
+
+
+Récupérez les sources de l'exercice: 
+
+```shell
+$ sudo salt-call --local git.checkout /srv/salt origin/exercice/9 force=True
+```
+
+Commencez par créer le pillar `/srv/salt/pillar/mine.sls` pour activer la mine : 
+
+```yaml
+mine_functions:
+  test.ping: []
+  network.ip_addrs:
+    interface: eth0
+    cidr: '10.0.0.0/8'
+```
+
+Incluez ce pillar dans le `top.sls` des pillar pour que tout les minions en héritent.
+
+Pour vérifier le bon fonctionnement de la mine, interrogez la:
+
+```shell
+$ sudo salt '*' mine.get '*' network.ip_addrs
+```
+
+> Vous pouvez utiliser `salt '*' saltutil.refresh_pillar` de façon à rafraichir les pillar sur les minions et `salt '*' mine.update clear=True` pour rafraichir la mine.
+
+Intégrez la mine dans le template de configuration haproxy.cfg en suivant les commentaires. 
+
+Appliquez le highstate pour valider la configuration. 
 
 ## Exercice 10: Reactor 
 
