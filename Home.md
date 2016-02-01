@@ -135,7 +135,7 @@ $ sudo salt-call --local git.checkout /srv/salt origin/exercice/4 force=True
 Interrogez les pillars de vos minions:
 
 ```shell
-$ sudo salt 'team*' pillars.items
+$ sudo salt 'team*' pillar.items
 ```
 
 Pour ajouter des pillars dans le master vous devez compléter le fichier `top.sls` qui définit le chargement des pillars. 
@@ -152,13 +152,13 @@ Tous les minions de l'environnement `base` vont maintenant récupérer le conten
 Vérifiez que ces données sont bien disponibles sur les minions: 
 
 ```shell
-$ sudo salt 'team*' pillars.items
+$ sudo salt 'team*' pillar.items
 ```
 
 Nous pouvons aussi fournir des pillars à l'exécution de salt: 
 
 ```shell
-$ sudo salt 'team*' pillars.items pillar='{"foo": "bar"}'
+$ sudo salt 'team*' pillar.items pillar='{"foo": "bar"}'
 ```
 
 ### Documentation
