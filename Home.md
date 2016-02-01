@@ -106,7 +106,7 @@ $ sudo salt 'teamX-*' grains.item ...
 Tentez maintenant de travailler sur les minions ayant le rôle clickcount.
 
 ```shell
-$ sudo salt  -G 'role:clickcount' test.ping
+$ sudo salt  -G 'roles:clickcount' test.ping
 ```
 
 Nous pouvons injecter des grains personnalisé sur les minions pour les personnaliser. 
