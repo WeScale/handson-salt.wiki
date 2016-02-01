@@ -198,6 +198,7 @@ Editez le fichier `/srv/salt/pillar/commons/init.sls`:
 default_packages:
     - git
     - wget
+    - policycoreutils-python
 ```
 
 Avec ce pillar nous définissons une liste de paquets à installer par défaut. Il faut modifier le fichier de states pour prendre en compte cette modification en utilisant le templating jinja.
