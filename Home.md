@@ -330,6 +330,31 @@ tomcat:
   http_timeout: 2000
   version: '8.0.23'
 ```
+#### Tips
+ 
+Gardez un oeil sur le fichier map.jinja, les solutions sont toujours disponibles dans la branche master.
+
+Pour la création d'un utilisateur vous pouvez utiliser:
+```yaml
+user.present:
+  - user: login
+  - group: group_name
+  - shell: /bin/bash
+  - home: /home/login
+```
+
+Pour modifier les droits d'un répertoire en mode récursif avec `file.directory`, vous pouvez utiliser la clé `- recurse: True`.
+
+La génération d'un fichier peut-être faite via : 
+```yaml 
+/etc/systemd/system/fichier.service:
+  file.managed:
+    - user: root
+    - group: root
+    - template: jinja
+    - source: salt://directory/files/fichier.service
+```
+
 
 #### Documentation
 
