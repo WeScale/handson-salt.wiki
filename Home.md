@@ -293,6 +293,9 @@ $ sudo salt '*tomcat*' state.sls java8
 ```
 
 > N'oubliez pas la syntaxe de test et reportez vous à la documentation.
+> Tips: `unless` permet de conditionner l'execution d'un cmd.run et `ls fichier` fail si le fichier n'existe pas.
+>       La source du fichier de config java.sh est dans `salt://java8/files/java.sh`
+
 
 #### Documentation
 
