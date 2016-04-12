@@ -296,7 +296,8 @@ $ sudo salt '*tomcat*' state.sls java8
 
 #### Tips
 * `unless` permet de conditionner l'execution d'un cmd.run et `test -d fichier` fail si le fichier n'existe pas.
-*  La source du fichier de config `/etc/profile.d/java.sh` est dans `salt://java8/files/java.sh` pour passer une variable au template jinja, vous pouvez utiliser `context: { variable: 'valeur'}` dans un `file.managed`
+* La source du fichier de config `/etc/profile.d/java.sh` est dans `salt://java8/files/java.sh`
+* Pour passer une variable au template jinja, vous pouvez utiliser `context: { variable: 'valeur'}` dans un `file.managed`
 
 
 #### Documentation
