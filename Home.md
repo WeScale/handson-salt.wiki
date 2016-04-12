@@ -255,7 +255,7 @@ $ sudo salt 'team*' state.highstate
 Appliquez la même modification au `top.sls` des pillars pour inclure les pillar redis.
 Il faut maintenant corriger les fichiers de states redis:
 * init.sls - Décommentez les parties entre `{# ... #}` et ajouter la directive `watch` sur le démarrage du service 
-* map.sls - Ajoutez un bind par défaut sur localhost
+* map.jinja - Ajoutez un bind par défaut sur localhost
 * redis.conf - Remplacez les XX par du templating jinja
 
 Dans le pillar redis pensez aussi à ajouter le bind sur '0.0.0.0' par exemple.
