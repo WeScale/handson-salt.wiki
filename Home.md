@@ -289,7 +289,7 @@ Complétez le state java en suivant les commentaires fournis dans le fichier de 
 Pour appliquer le state vous pouvez lancer:
 
 ```shell
-$ sudo salt '*tomcat*' state.sls java 
+$ sudo salt '*tomcat*' state.sls java8 
 ```
 
 > N'oubliez pas la syntaxe de test et reportez vous à la documentation.
