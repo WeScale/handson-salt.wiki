@@ -252,7 +252,7 @@ Appliquez le highstate sur vos minions pour installer les commons:
 $ sudo salt 'team*' state.highstate 
 ```
 
-Appliquez la même modification au `top.sls` des pillars pour inclure les pillar redis.
+Appliquez la même contenu au `top.sls` des pillars pour inclure les pillar redis.
 Il faut maintenant corriger les fichiers de states redis:
 * init.sls - Décommentez les parties entre `{# ... #}` et ajouter la directive `watch` sur le démarrage du service 
 * map.jinja - Ajoutez un bind par défaut sur localhost
@@ -293,8 +293,10 @@ $ sudo salt '*tomcat*' state.sls java8
 ```
 
 > N'oubliez pas la syntaxe de test et reportez vous à la documentation.
-> Tips: `unless` permet de conditionner l'execution d'un cmd.run et `ls fichier` fail si le fichier n'existe pas.
->       La source du fichier de config java.sh est dans `salt://java8/files/java.sh`
+
+#### Tips
+* `unless` permet de conditionner l'execution d'un cmd.run et `test -d fichier` fail si le fichier n'existe pas.
+*  La source du fichier de config `/etc/profile.d/java.sh` est dans `salt://java8/files/java.sh` pour passer une variable au template jinja, vous pouvez utiliser `context: { variable: 'valeur'}` dans un `file.managed`
 
 
 #### Documentation
