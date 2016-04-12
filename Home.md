@@ -233,7 +233,7 @@ Récupérez les sources de l'exercice:
 $ sudo salt-call --local git.checkout /srv/salt origin/exercice/6 force=True
 ```
 
-Editez le fichier `/srv/salt/states/top.sls`:
+Visualisez le fichier `/srv/salt/states/top.sls`:
 
 ```yaml
 {%- set roles = grains['roles'] -%}
